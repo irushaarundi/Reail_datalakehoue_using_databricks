@@ -33,4 +33,4 @@ jobs:
       - uses: databricks/setup-cli@main
       - run: databricks bundle validate -t prod
       - run: databricks bundle deploy -t prod
-      - run: databricks bundle run retail_pipeline -t prod
+      - run: databricks bundle run Retail_Datalakhouse_Pipline -t prod
