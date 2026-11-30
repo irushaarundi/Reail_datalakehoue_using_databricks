@@ -3,7 +3,7 @@ name: CI-CD
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, feature/ci-cd-changes]
 
 jobs:
   test:
