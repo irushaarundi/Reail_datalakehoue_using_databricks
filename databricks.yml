@@ -9,11 +9,10 @@ targets:
     mode: development
     default: true
     workspace:
-      host: https://dbc-adb675f7-daaf.cloud.databricks.com
-
+      host: ${{ secrets.DATABRICKS_HOST }}
   prod:
     mode: production
     workspace:
-      root_path: /Workspace/Users/irushaarundiperera@gmail.com/prod
+      root_path: /Workspace/Users/irushaarundiperera@gmail.com/Reail_datalakehoue_using_databricks/prod
     run_as:
       user_name: irusha99perera@gmail.com
