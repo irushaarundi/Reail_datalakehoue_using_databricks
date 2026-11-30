@@ -3,7 +3,7 @@ name: CI-CD
 on:
   pull_request:
   push:
-    branches: [feature/ci-cd-changes]
+    branches: [main, feature/ci-cd-changes]
 
 jobs:
   test:
@@ -20,7 +20,21 @@ jobs:
       - run: pip install ruff pytest pyspark
       - run: ruff check . --extend-exclude "*.ipynb"
 
-  deploy:
+  deploy-dev:
+    needs: test
+    if: github.ref == 'refs/heads/feature/ci-cd-changes'
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle validate -t default
+      - run: databricks bundle deploy -t default
+      - run: databricks bundle run Retail_Datalakhouse_Pipline -t default
+
+  deploy-prod:
     needs: test
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

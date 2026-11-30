@@ -4,14 +4,18 @@ bundle:
 include:
   - resources/*.yml
 
+variables:
+  git_branch:
+    default: main
+
 targets:
   default:
     mode: development
     default: true
+    variables:
+      git_branch: feature/ci-cd-changes
 
   prod:
     mode: production
     workspace:
-      root_path: /Workspace/Users/irushaarundiperera@gmail.com/Reail_datalakehoue_using_databricks/prod
-    run_as:
-      user_name: irusha99perera@gmail.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
