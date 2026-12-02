@@ -71,3 +71,50 @@ In short:
 4. **Validate** - the test notebook runs quality checks on the Silver and Gold layers.
 
 Each layer reads only from the layer above it, so any layer can be rebuilt by re-running its notebooks.
+
+## CI/CD
+
+The project uses **GitHub Actions** and **Databricks Asset Bundles** to check and deploy the pipeline automatically, so notebooks never need to be uploaded or started by hand.
+
+### How it works
+
+- **CI (Continuous Integration):** on every pull request and push, the code is linted with `ruff` (notebooks excluded) to catch errors before they reach Databricks.
+- **CD (Continuous Deployment):** the Databricks Asset Bundle (`databricks.yml` + `resources/`) defines the whole workflow as code. The pipeline validates the bundle, deploys it to the workspace, and triggers the job.
+- **Environments:** the `default` target is a development deployment, and the `prod` target is the production deployment.
+
+```mermaid
+flowchart LR
+    A["Push / Pull request"] --> B["test<br/>(ruff lint)"]
+    B -- "feature branch" --> C["deploy-dev<br/>(validate, deploy, run)"]
+    B -- "main branch" --> D["deploy-prod<br/>(validate, deploy, run)"]
+    C --> E["Databricks Workflow<br/>Bronze, Silver, Gold"]
+    D --> E
+```
+
+### Pipeline jobs
+
+| Job | Runs on | What it does |
+|---|---|---|
+| `test` | every PR and push | Sets up Python 3.11 and Java 17, installs dependencies, runs `ruff check` |
+| `deploy-dev` | feature branch | Validates, deploys and runs the `default` (dev) target, loading notebooks from the feature branch |
+| `deploy-prod` | `main` | Validates, deploys and runs the `prod` target, using the `production` environment |
+
+### Databricks workflow
+
+The deployed job runs the layers in dependency order: Bronze first, then the Silver notebooks in parallel, then the Gold dimensions, and finally the Gold fact tables once their dimensions are ready.
+
+### Setup
+
+1. Add two GitHub secrets under **Settings > Secrets and variables > Actions**: `DATABRICKS_HOST` and `DATABRICKS_TOKEN`.
+2. Create a GitHub environment named `production` under **Settings > Environments**.
+3. Commit `databricks.yml`, `resources/` and `.github/workflows/ci-cd.yml` to the branch you deploy from.
+4. Validate locally before pushing:
+   ```bash
+   databricks bundle validate -t prod
+   ```
+5. Open a pull request into `main`. Merging triggers the production deployment.
+
+### Branching flow
+
+1. Work and test on a feature branch (deploys to dev).
+2. Merge into `main` once the dev run passes (deploys to prod).
