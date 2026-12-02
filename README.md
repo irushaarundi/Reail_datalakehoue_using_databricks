@@ -1,3 +1,5 @@
+<img width="1492" height="833" alt="Capture" src="https://github.com/user-attachments/assets/de1e987f-4b18-476c-a9d5-7124ba122f40" />
+
 # Retail Data Lakehouse using Databricks
 
 This project builds a retail data lakehouse on Databricks following the **medallion architecture**.
@@ -117,4 +119,4 @@ The deployed job runs the layers in dependency order: Bronze first, then the Sil
 ### Branching flow
 
 1. Work and test on a feature branch (deploys to dev).
-2. Merge into `main` once the dev run passes (deploys to prod).<img width="2920" height="2200" alt="linkedin_lakehouse_funnel_updated" src="https://github.com/user-attachments/assets/bbdcb44f-e6f6-47ed-8c9a-04a63f275c51" />
+2. Merge into `main` once the dev run passes (deploys to prod).
