@@ -1,6 +1,6 @@
 <img width="1492" height="833" alt="Capture" src="https://github.com/user-attachments/assets/de1e987f-4b18-476c-a9d5-7124ba122f40" />
 
-# Retail Data Lakehouse using Databricks
+# Retail Data Lakehouse on Databricks
 
 This project builds a retail data lakehouse on Databricks following the **medallion architecture**.
 
