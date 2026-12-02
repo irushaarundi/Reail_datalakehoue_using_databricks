@@ -117,4 +117,4 @@ The deployed job runs the layers in dependency order: Bronze first, then the Sil
 ### Branching flow
 
 1. Work and test on a feature branch (deploys to dev).
-2. Merge into `main` once the dev run passes (deploys to prod).
+2. Merge into `main` once the dev run passes (deploys to prod).<img width="2920" height="2200" alt="linkedin_lakehouse_funnel_updated" src="https://github.com/user-attachments/assets/bbdcb44f-e6f6-47ed-8c9a-04a63f275c51" />
